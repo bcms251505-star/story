@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>아늑한 오리의 방</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Nanum+Round&display=swap');
+
+        body {
+            font-family: 'Nanum Round', sans-serif;
+            background-color: #fdf6e3; /* 이미지의 따뜻한 배경색 반영 */
+            margin: 0;
+            overflow-x: hidden;
+        }
+
+        .duck-container {
+            position: relative;
+            width: 200px;
+            height: 220px;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .duck-container:hover {
+            transform: scale(1.05);
+        }
+
+        /* 오리 캐릭터 SVG 스타일링 */
+        .duck-body { fill: #FFEB3B; }
+        .duck-belly { fill: #FFFDE7; }
+        .duck-beak { fill: #FF9800; }
+        .duck-blush { fill: #FFCDD2; opacity: 0.6; }
+        .duck-eye { fill: #333; }
+
+        /* 애니메이션 효과 */
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .floating {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes blink {
+            0%, 90%, 100% { transform: scaleY(1); }
+            95% { transform: scaleY(0.1); }
+        }
+
+        .eye-blink {
+            transform-origin: center;
+            animation: blink 4s infinite;
+        }
+
+        /* 방 장식 요소 */
+        .shelf {
+            height: 10px;
+            background: #d7ccc8;
+            border-radius: 5px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .window {
+            background: linear-gradient(to bottom, #81d4fa, #e1f5fe);
+            border: 8px solid #efebe9;
+            box-shadow: inset 0 0 20px rgba(0,0,0,0.05);
+        }
+
+        .message-box {
+            background: white;
+            border-radius: 20px;
+            padding: 15px 25px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            display: none;
+            position: absolute;
+            top: -60px;
+            left: 50%;
+            transform: translateX(-50%);
+            white-space: nowrap;
+            z-index: 10;
+        }
+
+        .message-box::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-left: 10px solid transparent;
+            border-right: 10px solid transparent;
+            border-top: 10px solid white;
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center min-h-screen">
+
+    <div class="relative w-full max-w-4xl p-8 bg-[#fff9f0] rounded-[40px] shadow-2xl overflow-hidden border-8 border-white m-4">
+        
+        <!-- 배경 장식 (창문) -->
+        <div class="absolute top-12 right-16 w-32 h-40 window rounded-xl"></div>
+        
+        <!-- 왼쪽 선반 -->
+        <div class="absolute top-24 left-10 w-48">
+            <div class="shelf w-full mb-2"></div>
+            <div class="flex space-x-2 px-2">
+                <div class="w-6 h-8 bg-pink-200 rounded-sm shadow-sm"></div>
+                <div class="w-4 h-10 bg-blue-200 rounded-sm shadow-sm"></div>
+                <div class="w-8 h-6 bg-green-200 rounded-sm shadow-sm mt-auto"></div>
+            </div>
+        </div>
+
+        <!-- 메인 콘텐츠 영역 -->
+        <div class="flex flex-col items-center justify-center py-16">
+            
+            <div class="duck-container floating" id="duck">
+                <!-- 말풍선 -->
+                <div id="message" class="message-box">
+                    <p class="text-gray-700 font-bold">안녕! 오늘도 좋은 하루 보내~ 🐥</p>
+                </div>
+
+                <!-- 오리 SVG (이미지 캐릭터 재현) -->
+                <svg viewBox="0 0 200 220" xmlns="http://www.w3.org/2000/svg">
+                    <!-- 그림자 -->
+                    <ellipse cx="100" cy="205" rx="60" ry="10" fill="rgba(0,0,0,0.05)" />
+                    
+                    <!-- 몸통 -->
+                    <circle cx="100" cy="130" r="70" class="duck-body" />
+                    <path d="M 50 160 Q 100 190 150 160" fill="none" stroke="#fdd835" stroke-width="2" />
+                    
+                    <!-- 배 (더 밝은 부분) -->
+                    <ellipse cx="100" cy="150" rx="45" ry="35" class="duck-belly" />
+
+                    <!-- 머리 -->
+                    <circle cx="100" cy="75" r="55" class="duck-body" />
+
+                    <!-- 눈 -->
+                    <circle cx="75" cy="70" r="5" class="duck-eye eye-blink" />
+                    <circle cx="125" cy="70" r="5" class="duck-eye eye-blink" />
+
+                    <!-- 볼터치 -->
+                    <circle cx="65" cy="85" r="8" class="duck-blush" />
+                    <circle cx="135" cy="85" r="8" class="duck-blush" />
+
+                    <!-- 부리 -->
+                    <rect x="85" cy="80" width="30" height="15" rx="8" class="duck-beak" />
+                    <line x1="85" y1="87.5" x2="115" y2="87.5" stroke="#e65100" stroke-width="1" />
+
+                    <!-- 날개 -->
+                    <path d="M 35 120 Q 10 130 35 160" fill="#FFEB3B" stroke="#fdd835" stroke-width="2" />
+                    <path d="M 165 120 Q 190 130 165 160" fill="#FFEB3B" stroke="#fdd835" stroke-width="2" />
+                </svg>
+            </div>
+
+            <!-- 텍스트 설명 -->
+            <div class="mt-12 text-center">
+                <h1 class="text-3xl font-extrabold text-[#5d4037] mb-4">포근한 노란 오리</h1>
+                <p class="text-[#8d6e63] leading-relaxed">
+                    이미지 속의 포근하고 아늑한 분위기를 담았습니다.<br>
+                    오리를 클릭하면 작은 인사를 건넵니다!
+                </p>
+                
+                <div class="mt-8 flex space-x-4 justify-center">
+                    <button class="px-6 py-2 bg-[#ffeb3b] hover:bg-[#fdd835] text-[#5d4037] font-bold rounded-full transition shadow-md">
+                        방 꾸미기
+                    </button>
+                    <button class="px-6 py-2 bg-white border-2 border-[#ffeb3b] text-[#5d4037] font-bold rounded-full transition hover:bg-[#fffde7]">
+                        사진 찍기
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 바닥 장식 -->
+        <div class="absolute bottom-0 left-0 w-full h-4 bg-[#efebe9]"></div>
+    </div>
+
+    <script>
+        const duck = document.getElementById('duck');
+        const message = document.getElementById('message');
+        let isMessageVisible = false;
+
+        duck.addEventListener('click', () => {
+            if (!isMessageVisible) {
+                message.style.display = 'block';
+                isMessageVisible = true;
+                
+                // 3초 후 메시지 숨김
+                setTimeout(() => {
+                    message.style.display = 'none';
+                    isMessageVisible = false;
+                }, 3000);
+            }
+        });
+
+        // 마우스 호버 시 애니메이션 속도 변경 효과
+        duck.addEventListener('mouseenter', () => {
+            duck.style.animationDuration = '1.5s';
+        });
+
+        duck.addEventListener('mouseleave', () => {
+            duck.style.animationDuration = '3s';
+        });
+    </script>
+</body>
+</html>
